@@ -17,7 +17,7 @@ The output comprises a summary, with some key information such as Case Number an
 ## Getting started
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/en) version >= 24.22.2
+- [Node.js](https://nodejs.org/en) version >= 24.15.0
 
 ### Environment variables
 
@@ -63,7 +63,7 @@ To run both the setup and application in watch mode (where it will pick up chang
 yarn develop
 ```
 
-### Managing dependencies:
+### Managing dependencies
 To update the versions in package.json use:
 ```bash
 $ yarn upgrade-interactive
