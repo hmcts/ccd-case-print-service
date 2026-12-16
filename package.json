@@ -34,7 +34,7 @@
     "@hmcts/nodejs-logging": "^4.0.4",
     "@hmcts/properties-volume": "^1.4.1",
     "@snyk/protect": "^1.1307.0",
-    "@types/node": "^25.9.5",
+    "@types/node": "^25.9.12",
     "applicationinsights": "^3.16.0",
     "assign-deep": "^1.0.1",
     "body-parser": "2.4.0",
