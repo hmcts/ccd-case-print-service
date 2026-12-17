@@ -3661,7 +3661,7 @@ __metadata:
     sinon-chai: "npm:^4.0.1"
     sonar-scanner: "npm:^3.1.0"
     supertest: "npm:^7.2.2"
-    tar: "npm:^7.5.22"
+    tar: "npm:^8.0.0"
     tsx: "npm:^4.23.13"
     typescript: "npm:^6.0.3"
     typescript-eslint: "npm:^8.69.0"
@@ -8101,7 +8101,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tar@npm:^7.5.22, tar@npm:^7.5.4":
+"tar@npm:^7.5.4":
   version: 7.5.24
   resolution: "tar@npm:7.5.24"
   dependencies:
@@ -8111,6 +8111,13 @@ __metadata:
     minizlib: "npm:^3.1.0"
     yallist: "npm:^5.0.0"
   checksum: 10c0/6e9b955e6af05fdabf0400cd166f45795c7595657906a9afb1a86fe94a491936e1a7c1d068ec9ab8145db0fea66f0294db0a23f2e0183124d110df450f154275
+  languageName: node
+  linkType: hard
+
+"tar@npm:^8.0.0":
+  version: 8.1.9
+  resolution: "tar@npm:8.1.9"
+  checksum: 10c0/93e9b51c1bf6ad6ab62b230a5684b173b018f5f89f17d2bc9859871145b0e1e2bc41a326be3e71777e91de490fe95507e70876cd18bfa983e622852312e193f3
   languageName: node
   linkType: hard
 
