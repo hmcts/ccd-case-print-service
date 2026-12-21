@@ -2,7 +2,6 @@
 import { getOrThrow } from "../../main/util/config";
 import nock from "nock";
 import pa11y from "pa11y";
-import supertest from "supertest";
 import { Logger } from "@hmcts/nodejs-logging";
 import { app } from "../../main/app";
 import { expect } from "chai";
@@ -12,8 +11,9 @@ const cookieName: string = getOrThrow<string>("session.cookieName");
 const caseDataStoreUrl: string = getOrThrow<string>("case_data_store_url");
 const idamBaseUrl: string = getOrThrow<string>("idam.base_url");
 const idamS2SUrl: string = getOrThrow<string>("idam.s2s_url");
-const agent = supertest(app);
 const logger = Logger.getLogger("a11y");
+let baseUrl: string;
+let server: ReturnType<typeof app.listen>;
 
 export interface IIssue {
   type: string;
@@ -45,7 +45,7 @@ function check(uri: string, ignoreElements?: any[]): void {
     describe(`Pa11y tests for ${uri}`, () => {
       let issues: IIssue[];
       before(async () => {
-        const url = agent.get(uri).url;
+        const url = `${baseUrl}${uri}`;
         logger.info(`Running accessibility tests for ${url}`);
         issues = await runPa11y(url, ignoreElements || []);
       });
@@ -68,7 +68,16 @@ function ensureNoAccessibilityAlerts(issueType: string, issues: IIssue[]): void 
 }
 
 describe("Accessibility", () => {
-  before(() => {
+  before(async () => {
+    await new Promise<void>((resolve) => {
+      server = app.listen(0, "127.0.0.1", resolve);
+    });
+    const address = server.address();
+    if (!address || typeof address === "string") {
+      throw new Error("Could not determine accessibility test server address");
+    }
+    baseUrl = `http://127.0.0.1:${address.port}`;
+
     nock(idamBaseUrl)
       .persist()
       .get("/o/userinfo")
@@ -85,8 +94,13 @@ describe("Accessibility", () => {
       .reply(200, { id: 1234 });
   });
 
-  after(() => {
+  after(async () => {
     nock.cleanAll();
+    if (server) {
+      await new Promise<void>((resolve, reject) => {
+        server.close((error) => (error ? reject(error) : resolve()));
+      });
+    }
   });
 
   // testing accessibility of the home page
