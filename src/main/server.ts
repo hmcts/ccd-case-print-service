@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-require("./app-insights/app-insights")();
+const { enableAppInsights } = require("./app-insights/app-insights");
+enableAppInsights();
 
-import { Logger } from "@hmcts/nodejs-logging";
-import { app } from "./app";
+const { Logger } = require("@hmcts/nodejs-logging");
+const { app } = require("./app");
 
 const logger = Logger.getLogger("server");
 

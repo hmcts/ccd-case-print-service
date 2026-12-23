@@ -16,7 +16,7 @@ describe("Application insights", () => {
     };
 
     config.getOrDefault.withArgs("appInsights.enabled", false).returns(true);
-    config.getOrThrow.withArgs("secrets.ccd.AppInsightsInstrumentationKey").returns("AAAA");
+    config.getOrThrow.withArgs("secrets.ccd.app-insights-connection-string").returns("AAAA");
     config.getOrThrow.withArgs("appInsights.roleName").returns("test-role");
 
     const addTelemetryProcessor = sinon.stub();
@@ -36,7 +36,11 @@ describe("Application insights", () => {
     };
 
     appInsights.setup.returns(appInsights);
+    appInsights.setAutoCollectRequests = sinon.stub().returns(appInsights);
+    appInsights.setAutoCollectDependencies = sinon.stub().returns(appInsights);
     appInsights.setAutoDependencyCorrelation.returns(appInsights);
+    appInsights.setAutoCollectConsole.returns(appInsights);
+    appInsights.setSendLiveMetrics = sinon.stub().returns(appInsights);
     appInsights.start.returns(appInsights);
 
     appInsightsInstance = proxyquire("../../main/app-insights/app-insights", {
@@ -52,7 +56,7 @@ describe("Application insights", () => {
       expect.fail("enableAppInsights threw an error: " + e);
     }
     expect(config.getOrDefault.calledWith("appInsights.enabled"), "expected appInsights.enabled").to.be.true;
-    expect(config.getOrThrow.calledWith("secrets.ccd.AppInsightsInstrumentationKey"), "expected secrets.ccd.AppInsightsInstrumentationKey").to.be.true;
+    expect(config.getOrThrow.calledWith("secrets.ccd.app-insights-connection-string"), "expected secrets.ccd.app-insights-connection-string").to.be.true;
     expect(config.getOrThrow.calledWith("appInsights.roleName"), "expected appInsights.roleName").to.be.true;
     expect(appInsights.setup.calledWith("AAAA"), "expected setup to be called with instrumentation key").to.be.true;
     expect(appInsights.start.calledOnce, "expected start to be called once").to.be.true;
