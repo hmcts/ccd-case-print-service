@@ -1,10 +1,8 @@
 #!/usr/bin/env node
-require("@hmcts/properties-volume").addTo(require("config"));
-
 require("./app-insights/app-insights")();
 
-const { Logger } = require("@hmcts/nodejs-logging");
-const { app } = require("./app");
+import { Logger } from "@hmcts/nodejs-logging";
+import { app } from "./app";
 
 const logger = Logger.getLogger("server");
 
