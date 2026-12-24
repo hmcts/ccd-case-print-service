@@ -7,8 +7,10 @@ describe("Application insights", () => {
   let appInsightsInstance;
   let config;
   let appInsights;
+  let originalOtelServiceName;
 
   beforeEach(() => {
+    originalOtelServiceName = process.env.OTEL_SERVICE_NAME;
 
     config = {
       getOrDefault: sinon.stub(),
@@ -49,6 +51,14 @@ describe("Application insights", () => {
     });
   });
 
+  afterEach(() => {
+    if (originalOtelServiceName === undefined) {
+      delete process.env.OTEL_SERVICE_NAME;
+    } else {
+      process.env.OTEL_SERVICE_NAME = originalOtelServiceName;
+    }
+  });
+
   it("should initialize properly", () => {
     try {
       appInsightsInstance.enableAppInsights();
@@ -58,6 +68,7 @@ describe("Application insights", () => {
     expect(config.getOrDefault.calledWith("appInsights.enabled"), "expected appInsights.enabled").to.be.true;
     expect(config.getOrThrow.calledWith("secrets.ccd.app-insights-connection-string"), "expected secrets.ccd.app-insights-connection-string").to.be.true;
     expect(config.getOrThrow.calledWith("appInsights.roleName"), "expected appInsights.roleName").to.be.true;
+    expect(process.env.OTEL_SERVICE_NAME, "expected OpenTelemetry service name to be set").to.equal("test-role");
     expect(appInsights.setup.calledWith("AAAA"), "expected setup to be called with instrumentation key").to.be.true;
     expect(appInsights.start.calledOnce, "expected start to be called once").to.be.true;
     expect(appInsights.defaultClient.addTelemetryProcessor.calledOnce, "expected telemetry processor to be set").to.be.true;

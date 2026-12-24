@@ -19,4 +19,4 @@ appInsights:
 secrets:
   ccd:
     microservicekey-ccd-ps: AAAAAAAAAAAAAAAA
-    app-insights-connection-string: ""
+    app-insights-connection-string: "connection-string"
