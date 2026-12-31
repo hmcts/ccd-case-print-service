@@ -17,9 +17,11 @@ function fineGrainedSampling(envelope) {
 
 export function enableAppInsights(): void {
   if (getOrDefault<boolean>("appInsights.enabled", false) === true) {
-    const appInsightsKey: string = getOrThrow<string>("secrets.ccd.AppInsightsInstrumentationKey");
+    const appInsightsConnectionString: string = getOrThrow<string>("secrets.ccd.app-insights-connection-string");
     const appInsightsRoleName: string = getOrThrow<string>("appInsights.roleName");
-    setup(appInsightsKey)
+    process.env.OTEL_SERVICE_NAME = appInsightsRoleName;
+
+    setup(appInsightsConnectionString)
       .setAutoDependencyCorrelation(true)
       .setAutoCollectConsole(true, true);
     defaultClient.context.tags[defaultClient.context.keys.cloudRole] = appInsightsRoleName;

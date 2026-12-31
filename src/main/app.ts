@@ -14,10 +14,6 @@ import { importAll } from "./import-all/index";
 import { serviceFilter } from "./service/service-filter";
 import { setJwtCookieAndRedirect } from "./util/set-jwt-cookie-and-redirect";
 
-import { enableAppInsights } from "./app-insights/app-insights";
-
-enableAppInsights();
-
 const env = process.env.NODE_ENV || "dev";
 export const app: express.Express = express();
 const appHealth: express.Express = express();
