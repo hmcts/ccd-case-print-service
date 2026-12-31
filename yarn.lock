@@ -2194,11 +2194,11 @@ __metadata:
   linkType: hard
 
 "@snyk/protect@npm:^1.1307.0":
-  version: 1.1308.4
-  resolution: "@snyk/protect@npm:1.1308.4"
+  version: 1.1310.0
+  resolution: "@snyk/protect@npm:1.1310.0"
   bin:
     snyk-protect: bin/snyk-protect
-  checksum: 10c0/6a0feda75f10d6563eb357e9251f71ddc887408fcaa956b6c96d4223473d9c241a227090ff9d118509d272491a22b859ab360fc1db0135bca895ccd9d77fa10b
+  checksum: 10c0/2c18969659160f7e6ef64ad84ca3c7e0a81127607a731f0c8d5fcd422750c673fa941cef38c968eac4bf5d4f9c0c0631d6529d7e7283511c95125368202ab3e4
   languageName: node
   linkType: hard
 
